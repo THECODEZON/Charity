@@ -17,7 +17,7 @@ export async function middleware(request: NextRequest) {
       const secret = new TextEncoder().encode(JWT_SECRET);
       await jose.jwtVerify(token, secret);
       return NextResponse.next();
-    } catch (err) {
+    } catch {
       // Token is invalid/expired
       return NextResponse.redirect(new URL('/auth', request.url));
     }

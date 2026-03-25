@@ -1,7 +1,7 @@
 import { NextResponse, NextRequest } from "next/server";
 import connectToDatabase from "@/lib/mongoose";
 import { User } from "@/models/User";
-import { Charity } from "@/models/Charity";
+import "@/models/Charity";
 import * as jose from "jose";
 
 const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret_key_change_in_production';

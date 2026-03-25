@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import connectToDatabase from "@/lib/mongoose";
 import { User } from "@/models/User";
-import { Charity } from "@/models/Charity";
+import "@/models/Charity";
 import bcrypt from "bcryptjs";
 import * as jose from "jose";
 

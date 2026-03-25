@@ -5,13 +5,14 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/com
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { motion, AnimatePresence } from "framer-motion"
-import { UploadCloud, CheckCircle2, Loader2, ScanFace, ShieldCheck, X } from "lucide-react"
+import { UploadCloud, Loader2, ScanFace, ShieldCheck, X } from "lucide-react"
 
 export default function ScoresPage() {
   const { scores, addScore } = useAppStore()
   const [newScore, setNewScore] = React.useState("")
   const [error, setError] = React.useState("")
   const [isScanning, setIsScanning] = React.useState(false)
+
   const [fraudAlert, setFraudAlert] = React.useState(false)
   
   // Real Upload State
@@ -96,7 +97,7 @@ export default function ScoresPage() {
         setFraudAlert(true)
         setError(result.error || "Score verification failed.")
       }
-    } catch (err) {
+    } catch {
       setFraudAlert(true)
       setError("Verification service unavailable. Please try again later.")
     } finally {

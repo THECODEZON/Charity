@@ -1,8 +1,9 @@
+export const dynamic = 'force-dynamic';
 import { NextResponse } from "next/server";
 import connectToDatabase from "@/lib/mongoose";
 import { Draw } from "@/models/Draw";
 
-export async function GET(req: Request) {
+export async function GET() {
   await connectToDatabase();
   try {
     const latestDraw = await Draw.findOne().sort({ drawNumber: -1 });

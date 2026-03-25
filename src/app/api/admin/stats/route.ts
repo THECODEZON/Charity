@@ -1,11 +1,11 @@
+export const dynamic = 'force-dynamic';
 import { NextResponse } from "next/server";
 import connectToDatabase from "@/lib/mongoose";
 import { User } from "@/models/User";
 import { Score } from "@/models/Score";
-import { Charity } from "@/models/Charity";
-import mongoose from "mongoose";
+import "@/models/Charity";
 
-export async function GET(req: Request) {
+export async function GET() {
   await connectToDatabase();
   try {
     const totalSubscribers = await User.countDocuments({ isSubscribed: true });
@@ -31,6 +31,7 @@ export async function GET(req: Request) {
 
     const totalUsersWithCharity = await User.countDocuments({ selectedCharityId: { $ne: null } });
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const topCharities = charsAggregation.map((c: any) => ({
       name: c.charityInfo[0]?.name || "Unknown",
       percentage: totalUsersWithCharity > 0 ? Math.round((c.count / totalUsersWithCharity) * 100) : 0
