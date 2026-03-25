@@ -1,8 +1,9 @@
+export const dynamic = 'force-dynamic';
 import { NextResponse } from "next/server";
 import connectToDatabase from "@/lib/mongoose";
 import { Draw } from "@/models/Draw";
 
-export async function POST(req: Request) {
+export async function POST() {
   await connectToDatabase();
   try {
     // Generate 5 random numbers between 1 and 45
@@ -28,7 +29,7 @@ export async function POST(req: Request) {
   }
 }
 
-export async function GET(req: Request) {
+export async function GET() {
   await connectToDatabase();
   try {
     const draws = await Draw.find().sort({ drawNumber: -1 }).limit(10);
